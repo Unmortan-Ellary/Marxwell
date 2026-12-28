@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Marxwell - Markdown Viewer. Single-file, fully offline Markdown viewer — CommonMark + GFM tables, task lists, footnotes, KaTeX math, code highlighting, callouts, live split-view editing. Drop a .md file or paste markdown text to view it.">
+<title>Marxwell - Markdown Viewer v0.822</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='24' fill='%23121215'/%3E%3Cpath fill='%23c85050' fill-rule='evenodd' d='M26 12 50 40 64 50 78 40 102 12 97 60 64 114 31 60ZM39.5 62a5.5 5.5 0 1 0 11 0 5.5 5.5 0 1 0-11 0ZM77.5 62a5.5 5.5 0 1 0 11 0 5.5 5.5 0 1 0-11 0Z'/%3E%3C/svg%3E">
+<!--
+  Marxwell - Markdown Viewer v0.822 — everything is embedded; works fully offline.
+
+  Embedded open-source libraries (thank you!):
+  - markdown-it 15.1.0        MIT    https://github.com/markdown-it/markdown-it
+  - markdown-it plugins       MIT    markdown-it-emoji/footnote/deflist/abbr/
+                                     sub/sup/mark/ins/container/attrs
+  - markdown-it-task-lists    ISC    https://github.com/revin/markdown-it-task-lists
+  - @vscode/markdown-it-katex MIT    https://github.com/microsoft/vscode-markdown-it-katex
+  - DOMPurify 3.5.1          Apache-2.0 / MPL-2.0  https://github.com/cure53/DOMPurify
+  - highlight.js 11.13.0     BSD-3-Clause         https://github.com/highlightjs/highlight.js
+  - KaTeX 0.19.1              MIT    https://github.com/KaTeX/KaTeX
+
+  Build: scripts/mdviewer/build.py
+-->
+<style>
+/* ===== KaTeX (fonts embedded as data URIs) ===== */
+@@KATEX_CSS@@
+
+/* ===== highlight.js — github-dark theme ===== */
+@@HLJS_CSS@@
+
+/* ===== app styles ===== */
+@@APP_CSS@@
+</style>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip To Content</a>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-logo" aria-hidden="true">
+        <svg viewBox="0 0 128 128" width="17" height="17" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M26 12 50 40 64 50 78 40 102 12 97 60 64 114 31 60ZM39.5 62a5.5 5.5 0 1 0 11 0 5.5 5.5 0 1 0-11 0ZM77.5 62a5.5 5.5 0 1 0 11 0 5.5 5.5 0 1 0-11 0Z"/></svg>
+      </span>
+      <span class="brand-name">Marxwell</span>
+      <span class="brand-sub">Markdown Viewer v0.822</span>
+      <span class="doc-name" id="docName" title="Double-Click To Rename" hidden></span>
+    </div>
+    <div class="recent-dock" id="recentDock" role="toolbar" aria-label="Recently Opened Documents"></div>
+    <div class="actions">
+      <button class="icon-btn" id="btnOutline" type="button" title="Outline (Ctrl+Q)" aria-label="Toggle Outline" aria-pressed="false" disabled>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg>
+      </button>
+      <button class="icon-btn" id="btnOpen" type="button" title="Open File (Ctrl+O)" aria-label="Open File">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></svg>
+      </button>
+      <button class="icon-btn" id="btnSave" type="button" title="Save File (Ctrl+S)" aria-label="Save File" disabled>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/></svg>
+      </button>
+      <button class="icon-btn" id="btnEdit" type="button" title="Edit Source (Ctrl+E)" aria-label="Edit Source" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg>
+      </button>
+      <button class="icon-btn" id="btnPrint" type="button" title="Print (Ctrl+P)" aria-label="Print" disabled>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <div class="outline-hotzone" id="outlineHotzone" aria-hidden="true"></div>
+    <nav class="outline" id="outline" aria-label="Document Outline">
+      <div class="outline-head">On This Page</div>
+      <ol class="outline-list" id="outlineList"></ol>
+    </nav>
+
+    <main class="main">
+      <section class="empty" id="empty">
+        <div class="empty-card" id="emptyCard" role="button" tabindex="0" aria-label="Open A Markdown File Or Paste Markdown Text">
+          <div class="empty-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 12v6"/><path d="m15 15-3-3-3 3"/></svg>
+          </div>
+          <h1 class="empty-title">Drop a Markdown File</h1>
+          <p class="empty-sub">Anywhere on this page — or paste markdown file or text with Ctrl+V</p>
+          <div class="empty-actions">
+            <button class="btn primary" id="btnBrowse" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></svg>
+              Browse Files
+            </button>
+            <button class="btn" id="btnCreate" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg>
+              Create File
+            </button>
+            <button class="btn" id="btnSample" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9Z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9Z"/></svg>
+              Load Demo
+            </button>
+          </div>
+        </div>
+        <ul class="chips" aria-label="Supported Features">
+          <li>GFM Tables</li><li>Task Lists</li><li>Footnotes</li><li>KaTeX Math</li>
+          <li>Emoji</li><li>Callouts</li><li>Definition Lists</li><li>Pandoc Attributes</li>
+          <li>40+ Code Languages</li><li>Live Split Editing</li><li>Raw HTML (Sanitized)</li><li>Clipboard Paste</li>
+        </ul>
+        <p class="empty-hint">Everything is embedded — Marxwell works completely offline.</p>
+      </section>
+
+      <article class="markdown-body" id="content" hidden>
+        <details id="frontmatterBox" hidden>
+          <summary>Front Matter</summary>
+          <pre id="frontmatterPre"></pre>
+        </details>
+        <div id="rendered"></div>
+      </article>
+    </main>
+
+    <aside class="edit-panel" id="editPanel" aria-hidden="true">
+      <div class="editor-wrap">
+        <pre class="editor-hl" id="editorHl" aria-hidden="true"><code></code></pre>
+        <textarea id="editor" class="editor" spellcheck="false" wrap="soft"
+          aria-label="Markdown Source Editor"
+          placeholder="# Edit the markdown here — the preview updates live"></textarea>
+      </div>
+    </aside>
+  </div>
+
+  <footer class="statusbar">
+    <div class="status-left" id="statusLeft" title="Double-Click The Name To Rename">No File Loaded</div>
+    <div class="status-right">Ctrl+V Paste · Ctrl+Q Outline · Ctrl+O Open · Ctrl+S Save · Ctrl+E Edit · Ctrl+P Print</div>
+  </footer>
+
+  <div class="drop-overlay" aria-hidden="true">
+    <div class="drop-frame"></div>
+    <div class="drop-label">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 12v6"/><path d="m15 15-3-3-3 3"/></svg>
+      <div>Release To Open</div>
+    </div>
+  </div>
+
+  <input type="file" id="fileInput" hidden
+         accept=".md,.markdown,.mkd,.mdown,.mdx,.txt,text/markdown,text/plain">
+
+  <script>
+@@VENDOR_JS@@
+  </script>
+  <script>
+    window.__SAMPLE_MD__ = @@SAMPLE@@;
+@@APP_JS@@
+  </script>
+</body>
+</html>
