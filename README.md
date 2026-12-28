@@ -1,6 +1,6 @@
 # [// Marxwell](https://unmortan-ellary.github.io/Marxwell/)
 
-<img width="1920" height="969" alt="image" src="https://github.com/user-attachments/assets/fe723f3c-7f68-4920-ad98-f1b25297ffae" />
+<img width="1920" height="969" alt="image" src="https://github.com/user-attachments/assets/416459fb-e516-4236-bf3d-78639025e0ae" />
 
 ### Marxwell's Core Ideas:
 - **Simplicity:** Easy to understand modern interface, curated features with "less is more" ideology.
