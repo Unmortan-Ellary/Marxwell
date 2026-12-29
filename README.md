@@ -12,8 +12,8 @@
 
 ### Features: 
 
-1. **WIP:**
-WIP.
+1. **Build for Reading:**
+Marxwell provides distraction-free compact and minimalistic dark-themed interface for focused reading of `*.md` or `*.txt` documents.
 
 ### Hotkeys:
 - `WIP` - WIP.
