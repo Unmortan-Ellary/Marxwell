@@ -10,10 +10,10 @@
 ### What's new?
 - Version 0.822 Release.
 
-### Features: 
-
-1. **Build for Reading:**
-Marxwell provides distraction-free compact and minimalistic dark-themed interface for focused reading of `*.md` or `*.txt` documents.
+### About Marxwell:
+- Compact Modern `*.md` Viewer \ Editor with clean Dark-Themed Interface.
+- Automatically creates navigation Outline for Document (`Ctrl+Q`).
+- Auto-Scales for Mobile screens and PC screens.
 
 ### Hotkeys:
 - `WIP` - WIP.
