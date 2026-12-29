@@ -14,6 +14,7 @@
 - Compact Modern `*.md` Viewer \ Editor with clean Dark-Themed Interface.
 - Automatically creates navigation Outline for Document (`Ctrl+Q`).
 - Auto-Scales for Mobile screens and PC screens.
+- WIP
 
 ### Hotkeys:
 - `WIP` - WIP.
