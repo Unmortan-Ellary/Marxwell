@@ -15,7 +15,8 @@
 - Supports `GFM Tables`, `Callouts`, `Pandoc`, `KaTeX Math`, `Raw HTML`, `40+ Code Languages` and more.
 - NO Support for `Mermaid` diagrams right now.
 - Automatically creates navigation Outline for Document (`Ctrl+Q`).
-- Editing with correct Markdown `syntax` highlighting, position tracking.
+- 3 Cached Documents with position Tracking.
+- Editing with correct Markdown `syntax` highlighting, position Tracking.
 - Auto-Scales for Mobile screens and PC screens.
 
 ### Hotkeys:
@@ -27,7 +28,12 @@
 - `Ctrl+P` - Print / Convert to PDF.
 
 ### Marxwell Stands on the Shoulders of Giants:
-- WIP
+- Markdown-IT + Plugins - https://github.com/markdown-it/markdown-it.
+- Markdown-IT Task Lists - https://github.com/revin/markdown-it-task-lists.
+- markdown-IT KaTeX - https://github.com/microsoft/vscode-markdown-it-katex.
+- Highlight.JS - https://github.com/highlightjs/highlight.js.
+- DOM Purify - https://github.com/cure53/DOMPurify.
+- KaTeX - https://github.com/KaTeX/KaTeX.
 
 ### License:
 
